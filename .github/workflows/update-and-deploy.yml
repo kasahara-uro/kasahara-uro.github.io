@@ -31,6 +31,10 @@ jobs:
         run: python3 scripts/update_site.py
         continue-on-error: true   # PubMed が落ちていても公開は続ける
 
+      - name: Update footer date
+        run: |
+          sed -i -E "s/Last updated: [A-Z][a-z]+ [0-9]{4}/Last updated: $(TZ=Asia/Tokyo LC_ALL=C date '+%B %Y')/" index.html
+
       - name: Commit if the lists changed
         run: |
           if git diff --quiet; then
